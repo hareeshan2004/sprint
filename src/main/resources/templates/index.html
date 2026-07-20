@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎲 Guess the Number</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="game-card">
+    <h1>🎲 Guess the Number</h1>
+    <p class="subtitle">I'm thinking of a number between <strong>0</strong> and <strong>10</strong>...</p>
+
+    <div class="stats">
+        <div class="stat">
+            <span class="stat-label">⭐ Score</span>
+            <span class="stat-value" id="score" th:text="${score}">10</span>
+        </div>
+        <div class="stat">
+            <span class="stat-label">❤️ Attempts Left</span>
+            <span class="stat-value" id="attempts" th:text="${attemptsLeft}">10</span>
+        </div>
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <div class="guess-area" id="guessArea">
+        <input type="number" id="guessInput" min="0" max="10" placeholder="0-10" autocomplete="off">
+        <button id="guessBtn">Guess</button>
+    </div>
+
+    <button id="playAgainBtn" class="play-again hidden">🔄 Play Again</button>
+</div>
+
+<script th:src="@{/js/script.js}"></script>
+</body>
+</html>
